@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.ot-burger'),m=document.getElementById('ot-menu');if(b&&m)b.onclick=function(){var a=m.classList.toggle('acik');b.setAttribute('aria-expanded',a);};});
