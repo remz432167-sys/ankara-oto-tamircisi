@@ -115,10 +115,10 @@ HIZMET_METIN = {
             ("Yolda kaldığınızda ilk yapmanız gerekenler", "Önce güvenliğinizi sağlayın: aracı mümkünse yol kenarına çekin, dörtlüleri yakın ve reflektörü trafiğin geldiği yöne doğru yeterli mesafeye koyun. Ana yollarda aracın içinde beklemek yerine bariyerin arkasında ya da güvenli bir noktada bekleyin. Ardından bizi arayıp aracın modelini, belirtileri ve bulunduğunuz yeri anlatın."),
             ("Telefonda neleri soruyoruz?", "Aracın Ducato, Boxer ya da Jumper olduğunu, yaklaşık model yılını, motorun çalışıp çalışmadığını, gösterge panelinde yanan uyarıları ve sorunun nasıl başladığını soruyoruz. Bu bilgilerle sorunun yerinde çözülüp çözülemeyeceğini ya da aracın atölyeye getirilmesi gerekip gerekmediğini değerlendiriyoruz."),
             ("Yerinde mi, atölyede mi?", "Bazı arızalar yerinde müdahaleyle giderilebilir; bazıları ise kaldırıcı, özel ekipman ve parça gerektirdiği için atölyede yapılmalıdır. Aracın atölyeye getirilmesi gerekiyorsa çekici ile taşınmasını planlıyoruz. Amacımız aracınızı en kısa sürede güvenli şekilde yeniden yola çıkarmak."),
-            ("Neden yalnızca bu üç model?", f"{UC} aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşır. Yalnızca bu araçlara odaklanmak, sık karşılaşılan arızaları daha hızlı tanımamızı ve doğru çözümü daha çabuk üretmemizi sağlıyor."),
+            ("Neden bu üç model?", f"{UC} aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşır. Bu araçlara odaklanmak, sık karşılaşılan arızaları daha hızlı tanımamızı ve doğru çözümü daha çabuk üretmemizi sağlıyor."),
         ],
         "sss": [
-            ("Yol yardım hangi araçlar için?", f"Yalnızca {UC} için yol yardım veriyoruz."),
+            ("Yol yardım hangi araçlar için?", f"{UC} için yol yardım veriyoruz."),
             ("Aracı atölyeye nasıl getiririz?", "Araç yürümüyorsa çekici ile atölyeye getirilmesini planlıyoruz; çağrı sırasında konuşuyoruz."),
             ("Yol yardım ücreti ne kadar?", "Konuma, arızaya ve yapılacak işleme göre değişir; telefonda bilgileri aldıktan sonra konuşuyoruz."),
         ],
@@ -126,14 +126,14 @@ HIZMET_METIN = {
 }
 
 ORTAK = [
-    ("Neden yalnızca Ducato, Boxer ve Jumper?", f"{UC} aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşan kardeş araçlardır. Yalnızca bu üç modele odaklanmak; sık karşılaşılan arızaları daha hızlı tanımamızı, doğru parçayı daha çabuk bulmamızı ve aracınızı daha kısa sürede yeniden işe döndürmemizi sağlıyor."),
+    ("Neden Ducato, Boxer ve Jumper?", f"{UC} aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşan kardeş araçlardır. Bu üç modele odaklanmak; sık karşılaşılan arızaları daha hızlı tanımamızı, doğru parçayı daha çabuk bulmamızı ve aracınızı daha kısa sürede yeniden işe döndürmemizi sağlıyor."),
     ("Randevu ve bilgi", "Aracınızın modelini, yaklaşık model yılını, kilometresini ve yaşadığınız sorunu telefonda ya da WhatsApp'tan iletin. Mümkünse gösterge panelindeki uyarıların fotoğrafını gönderin. Buna göre randevu planlıyor, aracın durumuna göre yapılacak işlemleri ve maliyeti baştan konuşuyoruz. Yetkili servis değiliz; Ducato, Boxer ve Jumper'a odaklanan bağımsız bir oto tamir atölyesiyiz."),
 ]
 
 ORTAK.append(("Ticari aracınız işinizin bir parçası", "Ducato, Boxer ve Jumper çoğu zaman bir işletmenin, bir servisin ya da bir esnafın ekmek kapısıdır. Araç durduğunda teslimatlar gecikir, servis güzergâhları aksar. Bu yüzden arızayı doğru tespit etmeye, yapılacak işlemleri net konuşmaya ve aracınızı mümkün olan en kısa sürede güvenle yeniden işe döndürmeye odaklanıyoruz. Küçük belirtileri erken kontrol ettirmek de bu sürenin kısa kalmasının en etkili yolu."))
 
 ANA_SSS = [
-    ("Hangi araçlara bakıyorsunuz?", f"Yalnızca {UC} için tamir, bakım ve yol yardım hizmeti veriyoruz."),
+    ("Hangi araçlara bakıyorsunuz?", f"{UC} için tamir, bakım ve yol yardım hizmeti veriyoruz."),
     ("Yetkili servis misiniz?", "Hayır. Bu üç modele odaklanan bağımsız bir oto tamir atölyesiyiz."),
     ("Panelvan, minibüs ve kamyonet versiyonlarına bakıyor musunuz?", "Evet. Bu üç modelin panelvan, minibüs, kamyonet ve karavan altyapılı versiyonlarına bakıyoruz."),
     ("Yolda kaldım, ne yapmalıyım?", "Güvenliğinizi sağladıktan sonra bizi arayın; belirtileri dinleyip yerinde ya da atölyede çözüm planlayalım."),

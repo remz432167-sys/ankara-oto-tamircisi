@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ankara Oto Tamircisi — yalnızca Fiat Ducato, Peugeot Boxer, Citroën Jumper için tamir, bakım ve yol yardım.
+"""Ankara Oto Tamircisi — Fiat Ducato, Peugeot Boxer, Citroën Jumper için tamir, bakım ve yol yardım.
 Teyitli (kullanıcı 2026-12-03): Ankara, bu 3 model, tamir-bakım + gerekirse yol yardım.
 Bekleyen: firma adı, telefon, WhatsApp, atölye adresi/ilçe. Yetkili servis DEĞİL — marka logosu kullanılmaz,
 'yetkili servis', 'orijinal parça garantisi', fiyat, süre, yıl iddiası yazılmaz."""

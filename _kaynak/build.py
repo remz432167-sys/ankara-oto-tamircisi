@@ -105,7 +105,7 @@ def ust(aktif):
     ac = ' aria-current="page"'
     m = "".join(f'<a href="{u}"{ac if u == aktif else ""}>{a}</a>' for u, a in MENU)
     tel = f'<a class="ot-ust-tel" href="tel:{TEL}">{I_TEL}<span>{TELG}</span></a>' if TEL else ""
-    return f'''<div class="ot-serit-ust"><div class="ot-k">Yalnızca <b>Fiat Ducato · Peugeot Boxer · Citroën Jumper</b> — tamir, bakım ve yol yardım · Ankara</div></div>
+    return f'''<div class="ot-serit-ust"><div class="ot-k"><b>Fiat Ducato · Peugeot Boxer · Citroën Jumper</b> — tamir, bakım ve yol yardım · Ankara</div></div>
 <header class="ot-ust"><div class="ot-k ot-ust-ic">{logo_html()}<nav id="ot-menu" class="ot-menu">{m}</nav>{tel}
 <button class="ot-burger" aria-label="Menü" aria-expanded="false" aria-controls="ot-menu"><span></span><span></span><span></span></button></div></header>'''
 
@@ -119,9 +119,9 @@ def alt():
     if TEL or WA:
         mob = '<div class="ot-mobil">' + (f'<a href="tel:{TEL}">{I_TEL}<span>Ara</span></a>' if TEL else "") + (f'<a class="ot-mobil-wa" href="{WA}" target="_blank" rel="noopener">{I_WA}<span>WhatsApp</span></a>' if WA else "") + "</div>"
     return f'''<footer class="ot-alt"><div class="ot-k ot-alt-grid">
-<div><p class="ot-alt-ad">{E(FIRMA["ad"])}</p><p>Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım.</p>{tel}{adr}</div>
+<div><p class="ot-alt-ad">{E(FIRMA["ad"])}</p><p>Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım.</p>{tel}{adr}</div>
 <div><h2>Modeller</h2><ul>{md}</ul></div><div><h2>Hizmetler</h2><ul>{hz}</ul></div></div>
-<div class="ot-k ot-alt-son">© {E(FIRMA["ad"])} · Bağımsız özel servis; Fiat, Peugeot ve Citroën'in yetkili servisi değildir. Marka ve model adları yalnızca hizmet verilen araçları belirtmek için kullanılmıştır.</div></footer>{mob}'''
+<div class="ot-k ot-alt-son">© {E(FIRMA["ad"])} · Bağımsız özel servis; Fiat, Peugeot ve Citroën'in yetkili servisi değildir. Marka ve model adları, hizmet verilen araçları belirtmek amacıyla kullanılmıştır.</div></footer>{mob}'''
 
 
 def gtag():
@@ -211,14 +211,14 @@ def hero(h1, giris, etiket="", foto=None, buyuk=False):
     et = f'<p class="ot-etiket">{E(etiket)}</p>' if etiket else ""
     modeller = "".join(f'<a href="/{s}/">{E(k)}</a>' for s, a, k, *_ in MODELLER)
     return f'''<section class="ot-hero{' ot-hero--buyuk' if buyuk else ''}"><div class="ot-k ot-hero-ic{' ot-hero-ic--iki' if f else ''}"><div>{et}<h1>{E(h1)}</h1><p class="ot-lead">{E(giris)}</p>{cta()}
-<div class="ot-model-cip"><span>Yalnızca:</span>{modeller}</div></div>{f}</div></section>'''
+<div class="ot-model-cip"><span>Uzmanlık:</span>{modeller}</div></div>{f}</div></section>'''
 
 
-def model_kartlari(baslik="Yalnızca bu üç modele bakıyoruz"):
+def model_kartlari(baslik="Bu üç modelde uzmanız"):
     k = "".join(f'''<a class="ot-model" href="/{s}/"><span class="ot-model-no">0{i}</span><h3>{E(a)}</h3><p>{E(g)}</p><span class="ot-ok">Servis sayfası →</span></a>'''
                 for i, (s, a, kisa, n, g) in enumerate(MODELLER, 1))
     return (f'<section class="ot-bolum ot-bolum--koyu"><div class="ot-k"><p class="ot-ust-baslik">Uzmanlık alanımız</p><h2>{E(baslik)}</h2>'
-            f'<p class="ot-bolum-alt">Fiat Ducato, Peugeot Boxer ve Citroën Jumper aynı platformu paylaşan kardeş araçlar. Yalnızca bu üç modele odaklanıyoruz.</p><div class="ot-modeller">{k}</div></div></section>')
+            f'<p class="ot-bolum-alt">Fiat Ducato, Peugeot Boxer ve Citroën Jumper aynı platformu paylaşan kardeş araçlar. Uzmanlığımız bu üç model.</p><div class="ot-modeller">{k}</div></div></section>')
 
 
 def hizmet_kartlari(baslik="Hizmetlerimiz", haric=None):
@@ -271,18 +271,18 @@ def ana():
         "Ticari araç durduğunda iş de durur. Amacımız aracınızı en kısa sürede güvenli şekilde yeniden yola çıkarmak."],
         ["Telefonda ön değerlendirme", "Gerekirse yerinde müdahale", "Gerekirse atölyeye çekici ile getirme planı"], ters=True)
     metin = (f"<h2>Ankara'da Ducato, Boxer ve Jumper servisi</h2>"
-             f"<p>{E(FIRMA['ad'])} olarak Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım hizmeti veriyoruz. Bu üç model aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşan kardeş araçlar. Panelvan, minibüs, kamyonet ve karavan altyapılı versiyonlarıyla Türkiye'de en yaygın büyük ticari araçlar arasında yer alıyorlar.</p>"
-             f"<p>Yalnızca bu üç modele odaklanmak, sık karşılaşılan arızaları daha hızlı tanımamızı ve doğru çözümü daha çabuk üretmemizi sağlıyor. Periyodik bakımdan motor ve şanzıman onarımına, DPF, EGR ve AdBlue sistemlerinden fren, yürüyen aksam ve elektrik arızalarına kadar aracınızın ihtiyaç duyduğu işlemleri tek noktada planlıyoruz.</p>"
+             f"<p>{E(FIRMA['ad'])} olarak Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım hizmeti veriyoruz. Bu üç model aynı platformu ve büyük ölçüde ortak mekanik aksamı paylaşan kardeş araçlar. Panelvan, minibüs, kamyonet ve karavan altyapılı versiyonlarıyla Türkiye'de en yaygın büyük ticari araçlar arasında yer alıyorlar.</p>"
+             f"<p>Bu üç modele odaklanmak, sık karşılaşılan arızaları daha hızlı tanımamızı ve doğru çözümü daha çabuk üretmemizi sağlıyor. Periyodik bakımdan motor ve şanzıman onarımına, DPF, EGR ve AdBlue sistemlerinden fren, yürüyen aksam ve elektrik arızalarına kadar aracınızın ihtiyaç duyduğu işlemleri tek noktada planlıyoruz.</p>"
              f"<p>Yetkili servis değiliz; bu üç modele odaklanan bağımsız bir oto tamir atölyesiyiz. Aracınızın durumuna göre yapılacak işlemleri ve maliyeti onarıma başlamadan önce sizinle konuşuyoruz.</p>")
     g = (hero("Ducato, Boxer ve Jumper Tamir, Bakım ve Yol Yardım",
-              "Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper'a bakıyoruz. Periyodik bakım, motor, debriyaj, DPF-AdBlue, fren ve elektrik arızaları; yolda kalırsanız yol yardım.",
+              "Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper'a bakıyoruz. Periyodik bakım, motor, debriyaj, DPF-AdBlue, fren ve elektrik arızaları; yolda kalırsanız yol yardım.",
               "Ankara · Bağımsız özel servis", "kapak", True)
          + model_kartlari() + hizmet_kartlari() + b1
          + f'<section class="ot-bolum ot-bolum--zemin"><div class="ot-k ot-metin ot-metin--orta">{metin}</div></section>'
          + adimlar() + b2
          + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta"><h2>Sık sorulan sorular</h2>{sss(ANA_SSS)}</div></section>' + bant())
     yaz("/", "Ankara Ducato, Boxer, Jumper Servisi | Tamir, Bakım, Yol Yardım — Ankara Oto Tamircisi",
-        "Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, periyodik bakım, motor, debriyaj, DPF-AdBlue, fren, elektrik arızaları ve yol yardım.",
+        "Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, periyodik bakım, motor, debriyaj, DPF-AdBlue, fren, elektrik arızaları ve yol yardım.",
         g, "/", [sss_ld(ANA_SSS), {"@type": "WebSite", "url": ALAN + "/", "name": FIRMA["ad"], "inLanguage": "tr"}])
 
 
@@ -331,28 +331,28 @@ def model(s, ad, kisa, not_, giris):
           (f"{ad} minibüs ve kamyonet versiyonlarına bakıyor musunuz?", "Evet. Panelvan, minibüs, kamyonet ve karavan altyapılı versiyonlara bakıyoruz."),
           (f"{ad} yetkili servisi misiniz?", "Hayır. Ducato, Boxer ve Jumper'a odaklanan bağımsız bir oto tamir atölyesiyiz.")]
     metin = f'''<h2>Ankara {E(ad)} servisi</h2><p>{E(giris)} {E(not_)}</p>
-<p>Yalnızca {E(UC)} ile çalışmak, bu araçlarda sık karşılaşılan arızaları daha hızlı tanımamızı sağlıyor. Aracınızın modelini, yaklaşık model yılını, kilometresini ve şikâyetinizi anlatmanız; randevuyu ve yapılacak işlemleri doğru planlamamız için yeterli.</p>
+<p>{E(UC)} üzerine uzmanlaşmak, bu araçlarda sık karşılaşılan arızaları daha hızlı tanımamızı sağlıyor. Aracınızın modelini, yaklaşık model yılını, kilometresini ve şikâyetinizi anlatmanız; randevuyu ve yapılacak işlemleri doğru planlamamız için yeterli.</p>
 <h2>{E(ad)} için verdiğimiz hizmetler</h2>{hz}
 <h2>{E(ad)} kullanırken dikkat edilecekler</h2>
 <p>Yük ve yolcu taşıyan büyük ticari araçlarda küçük belirtiler hızla büyük arızalara dönüşebilir. Gösterge panelinde yanan sarı ya da kırmızı uyarıları, çekiş kaybını, alışılmadık sesleri ve titreşimleri göz ardı etmeyin. Özellikle kırmızı uyarı, hararet ya da yağ basıncı uyarısında aracı durdurun ve bizi arayın. Bakımları zamanında yaptırmak ve motorun normlarına uygun yağ kullanmak, DPF ve turbo gibi pahalı parçaların ömrünü uzatır.</p>
 <h2>{E(ad)} hakkında sık sorulanlar</h2>{sss(S_)}'''
     diger = "".join(f'<a class="ot-diger" href="/{x}/">{E(a)} Servisi →</a>' for x, a, *_ in MODELLER if x != s)
-    g = yol_html(yol) + hero(f"Ankara {ad} Tamir, Bakım ve Yol Yardım", giris, f"Yalnızca Ducato · Boxer · Jumper") \
+    g = yol_html(yol) + hero(f"Ankara {ad} Tamir, Bakım ve Yol Yardım", giris, "Ducato · Boxer · Jumper Uzmanı") \
         + iki_kolon(metin, (f'<figure class="ot-yan-foto">{resim("kapak", "(max-width: 900px) 100vw, 320px")}<figcaption>Temsili görsel</figcaption></figure>' if "kapak" in FOTO else "") + yan_listeler(haric_m=s)) \
         + f'<section class="ot-bolum ot-bolum--zemin"><div class="ot-k ot-diger-l">{diger}</div></section>' + bant(f"{ad} aracınızda sorun mu var?")
     yaz(url, f"Ankara {ad} Servisi | Tamir, Bakım, Yol Yardım — Ankara Oto Tamircisi",
-        f"Ankara {ad} servisi: periyodik bakım, motor, debriyaj, DPF-AdBlue, fren, elektrik arızaları ve yol yardım. Yalnızca Ducato, Boxer ve Jumper'a bakıyoruz.",
+        f"Ankara {ad} servisi: periyodik bakım, motor, debriyaj, DPF-AdBlue, fren, elektrik arızaları ve yol yardım. Ducato, Boxer ve Jumper uzmanı.",
         g, url, [yol_ld(yol, url), sss_ld(S_), {"@type": "Service", "name": f"{ad} Servisi", "serviceType": "Ticari araç tamir ve bakım", "provider": {"@id": ISL}, "areaServed": {"@type": "City", "name": "Ankara"}, "url": ALAN + url}])
 
 
 def hakkimizda():
     yol = [("Ana Sayfa", "/"), ("Hakkımızda", None)]
     m = f'''<h2>{E(FIRMA["ad"])}</h2>
-<p>{E(FIRMA["ad"])}, Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım hizmeti veren bağımsız bir oto tamir atölyesidir. Fiat, Peugeot ve Citroën'in yetkili servisi değiliz; bu üç modele odaklanmayı seçtik.</p>
-<h2>Neden yalnızca üç model?</h2><p>{E(ORTAK[0][1])}</p>
+<p>{E(FIRMA["ad"])}, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım hizmeti veren bağımsız bir oto tamir atölyesidir. Fiat, Peugeot ve Citroën'in yetkili servisi değiliz; bu üç modele odaklanmayı seçtik.</p>
+<h2>Neden bu üç model?</h2><p>{E(ORTAK[0][1])}</p>
 <h2>Nasıl çalışıyoruz?</h2><p>Aracınızın durumunu dinliyor, kontrol ve arıza tespitinden sonra yapılacak işlemleri ve maliyeti onarıma başlamadan önce sizinle konuşuyoruz. Onayınızla onarımı yapıyor, yapılan işlemleri anlatarak aracınızı teslim ediyoruz.</p>'''
-    g = yol_html(yol) + hero("Hakkımızda", "Ankara'da yalnızca Ducato, Boxer ve Jumper'a odaklanan bağımsız oto tamir atölyesi.") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + bant()
-    yaz("/hakkimizda/", "Hakkımızda | Ankara Oto Tamircisi", "Ankara'da yalnızca Fiat Ducato, Peugeot Boxer ve Citroën Jumper'a odaklanan bağımsız oto tamir atölyesi.", g, "/hakkimizda/", [yol_ld(yol, "/hakkimizda/")])
+    g = yol_html(yol) + hero("Hakkımızda", "Ankara'da Ducato, Boxer ve Jumper'a odaklanan bağımsız oto tamir atölyesi.") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + bant()
+    yaz("/hakkimizda/", "Hakkımızda | Ankara Oto Tamircisi", "Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper'a odaklanan bağımsız oto tamir atölyesi.", g, "/hakkimizda/", [yol_ld(yol, "/hakkimizda/")])
 
 
 def iletisim():
