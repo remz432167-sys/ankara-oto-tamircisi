@@ -21,7 +21,12 @@ SURUM = "1"
 GEN = (480, 800, 1400)
 FOTO, LOGO = {}, None
 FOTO_ALT = {"kapak": "Kaldırıcıdaki büyük ticari van üzerinde çalışan usta", "motor": "Dizel ticari van motorunda çalışan usta ve arıza tespit cihazı",
-            "yol": "Yol kenarında arızalanan büyük ticari vana yol yardım"}
+            "yol": "Yol kenarında arızalanan büyük ticari vana yol yardım",
+            "boxer": "Atölyede kaputu açık beyaz büyük ticari van üzerinde çalışan usta",
+            "boxer-bakim": "Ticari van motorunda tork anahtarıyla bakım yapan usta",
+            "jumper": "Gri ticari vanda arıza tespit cihazıyla kontrol yapan usta"}
+# model sayfası: (hero görseli, yan görsel)
+MODEL_FOTO = {"peugeot-boxer-servisi": ("boxer", "boxer-bakim"), "citroen-jumper-servisi": ("jumper", "motor")}
 
 
 def gorseller():
@@ -337,8 +342,9 @@ def model(s, ad, kisa, not_, giris):
 <p>Yük ve yolcu taşıyan büyük ticari araçlarda küçük belirtiler hızla büyük arızalara dönüşebilir. Gösterge panelinde yanan sarı ya da kırmızı uyarıları, çekiş kaybını, alışılmadık sesleri ve titreşimleri göz ardı etmeyin. Özellikle kırmızı uyarı, hararet ya da yağ basıncı uyarısında aracı durdurun ve bizi arayın. Bakımları zamanında yaptırmak ve motorun normlarına uygun yağ kullanmak, DPF ve turbo gibi pahalı parçaların ömrünü uzatır.</p>
 <h2>{E(ad)} hakkında sık sorulanlar</h2>{sss(S_)}'''
     diger = "".join(f'<a class="ot-diger" href="/{x}/">{E(a)} Servisi →</a>' for x, a, *_ in MODELLER if x != s)
-    g = yol_html(yol) + hero(f"Ankara {ad} Tamir, Bakım ve Yol Yardım", giris, "Ducato · Boxer · Jumper Uzmanı") \
-        + iki_kolon(metin, (f'<figure class="ot-yan-foto">{resim("kapak", "(max-width: 900px) 100vw, 320px")}<figcaption>Temsili görsel</figcaption></figure>' if "kapak" in FOTO else "") + yan_listeler(haric_m=s)) \
+    hf, yf = MODEL_FOTO.get(s, (None, "kapak"))
+    g = yol_html(yol) + hero(f"Ankara {ad} Tamir, Bakım ve Yol Yardım", giris, "Ducato · Boxer · Jumper Uzmanı", hf) \
+        + iki_kolon(metin, (f'<figure class="ot-yan-foto">{resim(yf, "(max-width: 900px) 100vw, 320px")}<figcaption>Temsili görsel</figcaption></figure>' if yf in FOTO else "") + yan_listeler(haric_m=s)) \
         + f'<section class="ot-bolum ot-bolum--zemin"><div class="ot-k ot-diger-l">{diger}</div></section>' + bant(f"{ad} aracınızda sorun mu var?")
     yaz(url, f"Ankara {ad} Servisi | Tamir, Bakım, Yol Yardım — Ankara Oto Tamircisi",
         f"Ankara {ad} servisi: periyodik bakım, motor, debriyaj, DPF-AdBlue, fren, elektrik arızaları ve yol yardım. Ducato, Boxer ve Jumper uzmanı.",
