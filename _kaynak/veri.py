@@ -13,7 +13,7 @@ FIRMA = {
     "wa": "905324295646",            # WhatsApp aynı numara varsayıldı — teyit edilecek
     "adres": "İvedik OSB 1402. Sokak No:36, Yenimahalle/Ankara",  # kullanıcı 2026-12-15
     "sokak": "İvedik OSB 1402. Sokak No:36", "ilce": "Yenimahalle",
-    "gtag_ids": ["AW-18636866514"], "aw": "AW-18636866514", "aw_tel": "8gB2CJ6Mls0dENKH4LZF", "aw_wa": "njMVCKGMls0dENKH4LZF",  # Ads 296-683-7800 (2026-12-15)
+    "gtag_ids": ["AW-18636866514", "G-TQ94VEZZDZ"], "aw": "AW-18636866514", "aw_tel": "8gB2CJ6Mls0dENKH4LZF", "aw_wa": "njMVCKGMls0dENKH4LZF",  # Ads 296-683-7800 (2026-12-15)
 }
 
 # slug, ad, kısa, motor/teknik not (genel, teyitli kamu bilgisi), giriş

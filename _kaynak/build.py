@@ -540,6 +540,7 @@ def main():
                                          + "".join(f"<url><loc>{ALAN}{u}</loc></url>" for u in SAYFA) + "</urlset>", encoding="utf-8")
     (KOK / ".nojekyll").write_text("", encoding="utf-8")
     (KOK / "CNAME").write_text(ALAN.split("//", 1)[1] + "\n", encoding="utf-8")
+    (KOK / "google385f2547743e4279.html").write_text("google-site-verification: google385f2547743e4279.html", encoding="utf-8")  # GSC 2026-12-15
     print(len(SAYFA), "sayfa", "(TASLAK/noindex)" if TASLAK else "", "| ilçe kelime min/maks:", min(ILCE_KELIME), max(ILCE_KELIME))
 
 
