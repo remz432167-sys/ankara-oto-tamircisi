@@ -8,9 +8,9 @@ FIRMA = {
     "ad": "Ankara Oto Tamircisi",
     "alt": "Ducato · Boxer · Jumper Servisi",
     "alan": "https://ankaraototamircisi.com.tr",
-    "tel": "",            # bekleniyor
-    "tel_goster": "",
-    "wa": "",             # bekleniyor
+    "tel": "+905324295646",          # kullanıcı 2026-12-15
+    "tel_goster": "0532 429 56 46",
+    "wa": "905324295646",            # WhatsApp aynı numara varsayıldı — teyit edilecek
     "adres": "",          # bekleniyor (atölye)
     "gtag_ids": [], "aw": "", "aw_tel": "", "aw_wa": "",
 }
