@@ -25,8 +25,12 @@ FOTO_ALT = {"kapak": "Kaldırıcıdaki büyük ticari van üzerinde çalışan u
             "boxer": "Atölyede kaputu açık beyaz büyük ticari van üzerinde çalışan usta",
             "boxer-bakim": "Ticari van motorunda tork anahtarıyla bakım yapan usta",
             "jumper": "Gri ticari vanda arıza tespit cihazıyla kontrol yapan usta"}
-# model sayfası: (hero görseli, yan görsel)
-MODEL_FOTO = {"peugeot-boxer-servisi": ("boxer", "boxer-bakim"), "citroen-jumper-servisi": ("jumper", "motor")}
+# hizmet sayfası: (açılış görseli, yan görsel)
+HIZMET_FOTO = {"periyodik-bakim": ("boxer-bakim", "kapak"), "motor-tamiri": ("motor", "jumper"), "debriyaj-sanziman": ("kapak", "motor"),
+               "dpf-egr-adblue": ("jumper", "motor"), "fren-yuruyen-aksam": ("boxer", "kapak"), "elektrik-ariza": ("jumper", "boxer-bakim"),
+               "yol-yardim": ("yol", "kapak")}
+# model sayfası: (açılış görseli, yan görsel)
+MODEL_FOTO = {"fiat-ducato-servisi": ("kapak", "motor"), "peugeot-boxer-servisi": ("boxer", "boxer-bakim"), "citroen-jumper-servisi": ("jumper", "motor")}
 
 
 def gorseller():
@@ -295,7 +299,7 @@ def hizmetler_sayfa():
     yol = [("Ana Sayfa", "/"), ("Hizmetler", None)]
     m = (f"<p>{E(UC)} için verdiğimiz tüm hizmetler aşağıda. Her hizmetin sayfasında belirtileri, nasıl çalıştığımızı ve sık sorulan soruları bulabilirsiniz.</p>"
          "<p>Aracınızdaki sorunun hangi başlığa girdiğinden emin değilseniz sorun değil; belirtileri anlatın, birlikte değerlendirelim.</p>")
-    g = yol_html(yol) + hero("Ducato, Boxer ve Jumper Hizmetlerimiz", "Periyodik bakımdan yol yardıma, bu üç model için ihtiyaç duyduğunuz tüm işlemler.") \
+    g = yol_html(yol) + hero("Ducato, Boxer ve Jumper Hizmetlerimiz", "Periyodik bakımdan yol yardıma, bu üç model için ihtiyaç duyduğunuz tüm işlemler.", "", "boxer") \
         + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + hizmet_kartlari("Tüm hizmetler") + model_kartlari() + adimlar() + bant()
     yaz("/hizmetler/", "Ducato, Boxer, Jumper Tamir ve Bakım Hizmetleri | Ankara Oto Tamircisi",
         "Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için periyodik bakım, motor, debriyaj, DPF-EGR-AdBlue, fren, elektrik ve yol yardım hizmetleri.",
@@ -307,9 +311,9 @@ def hizmet(s, ad, ik, kart):
     url = f"/{s}/"
     yol = [("Ana Sayfa", "/"), ("Hizmetler", "/hizmetler/"), (ad, None)]
     metin = "".join(f"<h2>{E(b)}</h2><p>{E(p)}</p>" for b, p in m["bolumler"] + ORTAK) + f"<h2>Sık sorulan sorular</h2>{sss(m['sss'])}"
-    foto = "yol" if s == "yol-yardim" else ("motor" if s in ("motor-tamiri", "dpf-egr-adblue", "elektrik-ariza") else "kapak")
+    hf, foto = HIZMET_FOTO.get(s, ("kapak", "motor"))
     yf = f'<figure class="ot-yan-foto">{resim(foto, "(max-width: 900px) 100vw, 320px")}<figcaption>Temsili görsel</figcaption></figure>' if foto in FOTO else ""
-    g = yol_html(yol) + hero(m["h1"], m["giris"], "Ducato · Boxer · Jumper") + iki_kolon(metin, yf + yan_listeler(haric_h=s)) + adimlar() + bant()
+    g = yol_html(yol) + hero(m["h1"], m["giris"], "Ducato · Boxer · Jumper", hf) + iki_kolon(metin, yf + yan_listeler(haric_h=s)) + adimlar() + bant()
     yaz(url, m["title"], m["desc"], g, "/yol-yardim/" if s == "yol-yardim" else "/hizmetler/",
         [yol_ld(yol, url), sss_ld(m["sss"]), {"@type": "Service", "name": m["h1"], "serviceType": ad, "provider": {"@id": ISL}, "areaServed": {"@type": "City", "name": "Ankara"}, "url": ALAN + url}])
 
@@ -357,7 +361,7 @@ def hakkimizda():
 <p>{E(FIRMA["ad"])}, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım hizmeti veren bağımsız bir oto tamir atölyesidir. Fiat, Peugeot ve Citroën'in yetkili servisi değiliz; bu üç modele odaklanmayı seçtik.</p>
 <h2>Neden bu üç model?</h2><p>{E(ORTAK[0][1])}</p>
 <h2>Nasıl çalışıyoruz?</h2><p>Aracınızın durumunu dinliyor, kontrol ve arıza tespitinden sonra yapılacak işlemleri ve maliyeti onarıma başlamadan önce sizinle konuşuyoruz. Onayınızla onarımı yapıyor, yapılan işlemleri anlatarak aracınızı teslim ediyoruz.</p>'''
-    g = yol_html(yol) + hero("Hakkımızda", "Ankara'da Ducato, Boxer ve Jumper'a odaklanan bağımsız oto tamir atölyesi.") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + bant()
+    g = yol_html(yol) + hero("Hakkımızda", "Ankara'da Ducato, Boxer ve Jumper'a odaklanan bağımsız oto tamir atölyesi.", "", "kapak") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + bant()
     yaz("/hakkimizda/", "Hakkımızda | Ankara Oto Tamircisi", "Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper'a odaklanan bağımsız oto tamir atölyesi.", g, "/hakkimizda/", [yol_ld(yol, "/hakkimizda/")])
 
 
@@ -373,7 +377,7 @@ def iletisim():
     adr = f"<h2>Adres</h2><p>{E(FIRMA['adres'])}</p>" if FIRMA["adres"] else ""
     m = f'''<div class="ot-il">{kutular}</div>{adr}
 <h2>Ararken hazır tutun</h2><ul class="ot-liste"><li>Aracın modeli (Ducato, Boxer, Jumper) ve yaklaşık model yılı</li><li>Kilometre</li><li>Şikâyetiniz ve ne zaman başladığı</li><li>Gösterge panelindeki uyarıların fotoğrafı</li></ul>'''
-    g = yol_html(yol) + hero("İletişim", "Ducato, Boxer ve Jumper'ınız için arayın ya da yazın.") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>'
+    g = yol_html(yol) + hero("İletişim", "Ducato, Boxer ve Jumper'ınız için arayın ya da yazın.", "", "jumper") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>'
     yaz("/iletisim/", "İletişim | Ankara Oto Tamircisi", "Ankara Oto Tamircisi iletişim: Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamir, bakım ve yol yardım.", g, "/iletisim/", [yol_ld(yol, "/iletisim/")])
 
 
