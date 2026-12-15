@@ -135,6 +135,16 @@ def alt():
 <div class="ot-k ot-alt-son">© {E(FIRMA["ad"])} · Bağımsız özel servis; Fiat, Peugeot ve Citroën'in yetkili servisi değildir. Marka ve model adları, hizmet verilen araçları belirtmek amacıyla kullanılmıştır.</div></footer>{mob}'''
 
 
+def gtm_bas():
+    g = FIRMA.get("gtm", "")
+    return (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{g}');</script>") if g else ""
+
+
+def gtm_govde():
+    g = FIRMA.get("gtm", "")
+    return f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={g}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' if g else ""
+
+
 def gtag():
     ids = [i for i in FIRMA.get("gtag_ids", []) if i]
     if not ids:
@@ -145,7 +155,7 @@ def gtag():
     if aw and (lt or lw):
         d = (f"document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';"
              f"var l=h.indexOf('tel:')===0?'{lt}':(h.indexOf('wa.me/')>-1?'{lw}':'');if(l)gtag('event','conversion',{{send_to:'{aw}/'+l,value:1,currency:'TRY'}});}});")
-    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
+    return (gtm_bas() + f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
             f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());{conf}{d}</script>")
 
 
@@ -218,7 +228,7 @@ def yaz(url, title, desc, govde, aktif="", ld=None, noindex=False):
 <link rel="icon" href="/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ot.css?v={SURUM}">
 <script type="application/ld+json">{graf}</script>{gtag()}
-</head><body>
+</head><body>{gtm_govde()}
 {ust(aktif)}
 <main>{govde}</main>
 {alt()}
