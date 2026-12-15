@@ -9,6 +9,7 @@ KOK = KAYNAK.parent
 sys.path.insert(0, str(KAYNAK))
 from veri import FIRMA, MODELLER, HIZMETLER  # noqa: E402
 from metin import HIZMET_METIN, ORTAK, ANA_SSS, UC  # noqa: E402
+import ilce as IL  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
 E = html.escape
@@ -101,7 +102,7 @@ def cta(ek=""):
 
 
 MENU = [("/", "Ana Sayfa"), ("/hizmetler/", "Hizmetler"), ("/fiat-ducato-servisi/", "Ducato"), ("/peugeot-boxer-servisi/", "Boxer"),
-        ("/citroen-jumper-servisi/", "Jumper"), ("/yol-yardim/", "Yol Yardım"), ("/iletisim/", "İletişim")]
+        ("/citroen-jumper-servisi/", "Jumper"), ("/yol-yardim/", "Yol Yardım"), ("/blog/", "Blog"), ("/iletisim/", "İletişim")]
 
 
 def logo_html():
@@ -130,7 +131,7 @@ def alt():
     return f'''<footer class="ot-alt"><div class="ot-k ot-alt-grid">
 <div><p class="ot-alt-ad">{E(FIRMA["ad"])}</p><p>Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper için tamir, bakım ve yol yardım.</p>{tel}{adr}</div>
 <div><h2>Modeller</h2><ul>{md}</ul></div><div><h2>Hizmetler</h2><ul>{hz}</ul></div>
-<div><h2>Kurumsal</h2><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/iletisim/">İletişim</a></li><li><a href="/hizmetler/">Tüm hizmetler</a></li></ul></div></div>
+<div><h2>Kurumsal</h2><ul><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/iletisim/">İletişim</a></li><li><a href="/hizmetler/">Tüm hizmetler</a></li><li><a href="/blog/">Ankara ilçeleri</a></li></ul></div></div>
 <div class="ot-k ot-alt-son">© {E(FIRMA["ad"])} · Bağımsız özel servis; Fiat, Peugeot ve Citroën'in yetkili servisi değildir. Marka ve model adları, hizmet verilen araçları belirtmek amacıyla kullanılmıştır.</div></footer>{mob}'''
 
 
@@ -184,6 +185,7 @@ def yol_ld(yol, url):
 
 
 SAYFA = []
+ILCE_KELIME = []
 
 TABLO = ('<h3>Üç modelin karşılaştırması</h3><div class="ot-tablo"><table><thead><tr><th scope="col">Model</th><th scope="col">Platform</th>'
          '<th scope="col">Yaygın motor ailesi</th><th scope="col">Versiyonlar</th></tr></thead><tbody>'
@@ -374,6 +376,114 @@ def model(s, ad, kisa, not_, giris):
         g, url, [yol_ld(yol, url), sss_ld(S_), {"@type": "Service", "name": f"{ad} Servisi", "serviceType": "Ticari araç tamir ve bakım", "provider": {"@id": ISL}, "areaServed": {"@type": "City", "name": "Ankara"}, "url": ALAN + url}])
 
 
+# ---------------------------------------------------------------- ilçe blog yazıları
+BLOG_FOTO = ["kapak", "boxer", "jumper", "boxer-bakim", "motor", "yol"]
+
+
+def ilce_url(slug):
+    return f"/blog/{slug}-ducato-boxer-jumper-servisi/"
+
+
+def ilce_sayfa(i, d):
+    slug, ad, bul, den, tip, konum, ulasim, yerler, profil, ozel = d
+    url = ilce_url(slug)
+    yol = [("Ana Sayfa", "/"), ("Blog", "/blog/"), (f"{ad} Ducato, Boxer, Jumper Servisi", None)]
+    adr = FIRMA["adres"] or "Ankara"
+    semt = (f" {ad} içinde {', '.join(yerler[:-1])} ve {yerler[-1]} gibi semtlerden gelen araçlara bakıyoruz." if len(yerler) > 2 and tip != "uzak" else "")
+    tt, tm = IL.TIP_METIN[tip]
+    p = lambda x: f"<p>{E(x)}</p>"
+    m = []
+    m.append(f"<h2>{E(bul)} Ducato, Boxer ve Jumper servisi</h2>")
+    m.append(p(f"{konum}{semt}"))
+    m.append(p(f"{FIRMA['ad']}, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamiri, bakımı ve yol yardımı yapan bağımsız bir oto tamir atölyesidir. "
+               f"Bu yazıda {ad} ve çevresinde bu üç modeli kullananlar için aracın nasıl kullanıldığına göre öne çıkan arızaları, bakımda dikkat edilmesi gerekenleri, "
+               f"atölyemize nasıl ulaşabileceğinizi ve yolda kalırsanız ne yapmanız gerektiğini anlatıyoruz."))
+    m.append(f"<h2>{E(den)} atölyemize ulaşım</h2>")
+    m.append(p(f"{ulasim} Atölye adresimiz: {adr}."))
+    m.append(p("Gelmeden önce arayıp aracınızın modelini, yaklaşık model yılını, kilometresini ve şikâyetinizi anlatmanız, randevuyu ve yapılacak işlemleri doğru planlamamızı sağlar. "
+               "Gösterge panelinde yanan uyarıların fotoğrafını WhatsApp'tan göndermeniz de ön değerlendirmeyi kolaylaştırır."))
+    m.append(f"<h2>{E(bul)} ticari araçlar nasıl kullanılıyor?</h2>")
+    m.append(p(f"{bul} Ducato, Boxer ve Jumper'lar çoğunlukla {profil} için kullanılıyor. Aracın hangi işte ve hangi yolda çalıştığı, hangi parçanın daha çabuk yıpranacağını doğrudan belirliyor."))
+    m.append(p(ozel))
+    hs, ha, ht = IL.ONE_CIKAN[slug]
+    m.append(f"<h2>{E(bul)} öne çıkan hizmet: {E(ha)}</h2>")
+    m.append(f'<p>{E(ht)} Ayrıntılar için <a href="/{hs}/">{E(dict((x[0], x[1]) for x in HIZMETLER)[hs])}</a> sayfamıza bakabilirsiniz.</p>')
+    for baslik, liste, link, k in (("Fiat Ducato", IL.DUCATO, "/fiat-ducato-servisi/", 0), ("Peugeot Boxer", IL.BOXER, "/peugeot-boxer-servisi/", 1),
+                                   ("Citroën Jumper", IL.JUMPER, "/citroen-jumper-servisi/", 2)):
+        m.append(f"<h2>{E(bul)} {E(baslik)} servisi</h2>")
+        m.append(f'<p>{E(liste[(i + k) % 3].format(B=bul))} Ayrıntılar için <a href="{link}">{E(baslik)} servisi</a> sayfamıza bakabilirsiniz.</p>')
+    m.append(f"<h2>{E(tt)}</h2>")
+    m.append(p(tm))
+    m.append("<h2>Hangi belirtilerde aracınızı kontrol ettirmelisiniz?</h2>")
+    m.append(p(f"{bul} Ducato, Boxer ya da Jumper kullanıyorsanız aşağıdaki belirtilerden birini fark ettiğinizde aracı zorlamadan kontrol ettirmenizi öneririz:"))
+    m.append("<ul>" + "".join(f"<li>{E(x)}</li>" for x in IL.UYARI_LISTE) + "</ul>")
+    m.append(p("Bu belirtilerin çoğu erken fark edildiğinde basit bir onarımla giderilebilir; ertelendiğinde ise turbo, enjektör, şanzıman ya da motor gibi pahalı parçalara zarar verebilir. "
+               "Özellikle kırmızı uyarı, hararet ya da yağ basıncı uyarısında aracı güvenli bir yerde durdurun ve bizi arayın."))
+    m.append(f"<h2>{E(ad)} için periyodik bakımda neler yapıyoruz?</h2>")
+    m.append(p(IL.BAKIM_VAR[i % 3]))
+    m.append('<div class="ot-tablo"><table><thead><tr><th scope="col">Kontrol</th><th scope="col">Ne zaman?</th><th scope="col">Neden önemli?</th></tr></thead><tbody>'
+             '<tr><td>Motor yağı ve filtreler</td><td>Üretici bakım aralığında</td><td>Turbo, enjektör ve DPF ömrü</td></tr>'
+             '<tr><td>Fren balata ve diskleri</td><td>Her bakımda</td><td>Yüklü araçta güvenli duruş</td></tr>'
+             '<tr><td>Debriyaj ve volan</td><td>Belirti olduğunda</td><td>Kalkış ve vites geçişi</td></tr>'
+             '<tr><td>Akü ve kızdırma sistemi</td><td>Kış öncesi</td><td>Soğukta sorunsuz çalışma</td></tr>'
+             '<tr><td>Lastik ve ön düzen</td><td>Her bakımda</td><td>Yol tutuş ve yakıt tüketimi</td></tr>'
+             '</tbody></table></div>')
+    m.append(f"<h2>{E(ad)} için araç ömrünü uzatan öneriler</h2>")
+    m.append(p(f"{bul} Ducato, Boxer ya da Jumper'ınızın daha az arıza çıkarması ve bakım masrafının düşük kalması için kullanım biçiminize uygun şu önerileri dikkate alabilirsiniz:"))
+    m.append("<ol>" + "".join(f"<li>{E(x)}</li>" for x in IL.TIP_ONERI[tip]) + "</ol>")
+    m.append(f"<h2>{E(bul)} yolda kalırsanız</h2>")
+    m.append(p(IL.YOL_METIN[tip].format(BUL=bul)))
+    m.append('<p>Yol yardım hakkında ayrıntılar için <a href="/yol-yardim/">yol yardım</a> sayfamıza bakabilirsiniz.</p>')
+    m.append("<h2>Nasıl çalışıyoruz?</h2>")
+    m.append(p(IL.CALISMA_VAR[(i + 1) % 3]))
+    sorular = [(f"{bul} Ducato, Boxer ve Jumper servisi veriyor musunuz?",
+                f"Evet. Atölyemiz İvedik OSB'de (Yenimahalle). {ad} ve çevresinden gelen Fiat Ducato, Peugeot Boxer ve Citroën Jumper araçlara periyodik bakım, tamir ve arıza tespiti yapıyor; yolda kalırsanız yol yardımı planlıyoruz."),
+               (f"{den} atölyenize nasıl gelirim?", f"{ulasim} Adresimiz: {adr}."),
+               ("Aracımı getirmeden önce ne yapmalıyım?", "Arayıp aracın modelini, yaklaşık yılını, kilometresini ve şikâyetinizi anlatın; gösterge panelindeki uyarıların fotoğrafını gönderin. Böylece randevuyu ve yapılacak işlemleri önceden planlayabiliriz."),
+               ("Yetkili servis misiniz?", "Hayır. Ducato, Boxer ve Jumper'a odaklanan bağımsız bir oto tamir atölyesiyiz.")]
+    if tip == "uzak":
+        sorular.insert(2, (f"{den} aracı getirmeden önce telefonda değerlendirme yapıyor musunuz?",
+                           "Evet. Belirtileri telefonda dinleyip uyarı lambalarının fotoğrafına bakıyor, aracın yola devam edip edemeyeceğini ve atölyeye getirilmesi gerekip gerekmediğini birlikte belirliyoruz."))
+    m.append(f"<h2>{E(ad)} için sık sorulanlar</h2>{sss(sorular)}")
+    metin = "".join(m)
+    kel = IL.kelime(metin)
+    baslik = f"{ad} Ducato, Boxer ve Jumper Servisi"
+    giris = f"{ad} ve çevresinde Fiat Ducato, Peugeot Boxer ve Citroën Jumper kullananlar için tamir, bakım ve yol yardım rehberi. Atölyemiz İvedik OSB, Yenimahalle'de."
+    foto = BLOG_FOTO[i % len(BLOG_FOTO)]
+    yf = BLOG_FOTO[(i + 3) % len(BLOG_FOTO)]
+    yan = f'<figure class="ot-yan-foto">{resim(yf, "(max-width: 900px) 100vw, 320px")}<figcaption>Temsili görsel</figcaption></figure>' if yf in FOTO else ""
+    komsu = [x for x in IL.ILCELER if x[0] != slug][i % 20:i % 20 + 5]
+    diger = '<div class="ot-kutu"><h2>Diğer ilçeler</h2><ul>' + "".join(f'<li><a href="{ilce_url(x[0])}">{E(x[1])}</a></li>' for x in komsu) + '<li><a href="/blog/">Tüm ilçeler</a></li></ul></div>'
+    g = yol_html(yol) + hero(baslik, giris, "Ankara · İlçe rehberi", foto) + iki_kolon(metin, yan + diger + yan_listeler()) + bant(f"{ad} için Ducato, Boxer ya da Jumper servisi mi arıyorsunuz?")
+    desc = f"{ad} Ducato, Boxer ve Jumper servisi: {profil.split(',')[0]} yapan ticari araçlar için tamir, bakım, DPF-AdBlue, debriyaj, fren ve yol yardım. İvedik OSB atölyesi."
+    if len(desc) > 165:
+        desc = f"{ad} Ducato, Boxer ve Jumper servisi: tamir, periyodik bakım, DPF-AdBlue, debriyaj, fren ve yol yardım. Atölye İvedik OSB, Yenimahalle."
+    makale = {"@type": "BlogPosting", "@id": ALAN + url + "#yazi", "headline": baslik, "description": desc, "inLanguage": "tr",
+              "datePublished": GUNCEL, "dateModified": GUNCEL, "wordCount": kel, "mainEntityOfPage": {"@id": ALAN + url + "#sayfa"},
+              "author": {"@type": "Organization", "@id": ISL, "name": FIRMA["ad"]}, "publisher": {"@id": ISL},
+              "about": [{"@type": "Place", "name": f"{ad}, Ankara"}, {"@type": "Service", "name": "Ticari araç tamir ve bakım"}]}
+    if foto in FOTO:
+        makale["image"] = f"{ALAN}/img/{foto}-1400.webp"
+    yaz(url, f"{ad} Ducato, Boxer, Jumper Servisi | {FIRMA['ad']}", desc, g, "/blog/", [yol_ld(yol, url), makale, sss_ld(sorular)])
+    return kel
+
+
+def blog_sayfa():
+    yol = [("Ana Sayfa", "/"), ("Blog", None)]
+    gruplar = [("Merkez ilçeler", ("sehir", "sanayi")), ("Çevre ilçeler", ("cevre",)), ("Merkeze uzak ilçeler", ("uzak",))]
+    k = ""
+    for b, tipler in gruplar:
+        k += f"<h2>{E(b)}</h2><ul>" + "".join(f'<li><a href="{ilce_url(d[0])}">{E(d[1])} Ducato, Boxer ve Jumper Servisi</a></li>'
+                                              for d in IL.ILCELER if d[4] in tipler) + "</ul>"
+    m = (f"<p>{FIRMA['ad']}, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamiri, bakımı ve yol yardımı yapan bağımsız bir oto tamir atölyesidir. "
+         "Ankara'nın 25 ilçesi için hazırladığımız yazılarda her ilçede bu araçların nasıl kullanıldığını, öne çıkan arızaları, bakım önerilerini ve atölyemize ulaşımı anlatıyoruz.</p>" + k)
+    g = yol_html(yol) + hero("Ankara İlçelerinde Ducato, Boxer ve Jumper Servisi", "Ankara'nın 25 ilçesi için tamir, bakım ve yol yardım rehberi.", "Blog", "boxer") \
+        + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>' + bant()
+    yaz("/blog/", f"Ankara İlçelerinde Ducato, Boxer, Jumper Servisi | {FIRMA['ad']}",
+        "Ankara'nın 25 ilçesi için Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamir, bakım ve yol yardım rehberi. Atölye İvedik OSB, Yenimahalle.",
+        g, "/blog/", [yol_ld(yol, "/blog/"), {"@type": "CollectionPage", "@id": ALAN + "/blog/#liste", "name": "Ankara ilçe rehberi"}])
+
+
 def hakkimizda():
     yol = [("Ana Sayfa", "/"), ("Hakkımızda", None)]
     m = f'''<h2>{E(FIRMA["ad"])}</h2>
@@ -416,6 +526,8 @@ def main():
     for h in HIZMETLER:
         hizmet(*h)
     hakkimizda(); iletisim()
+    blog_sayfa()
+    ILCE_KELIME.extend(ilce_sayfa(i, d) for i, d in enumerate(IL.ILCELER))
     yaz("/404.html", "Sayfa bulunamadı | Ankara Oto Tamircisi", "Sayfa bulunamadı.", hero("Sayfa bulunamadı", "Aradığınız sayfa yok ya da taşınmış.") + hizmet_kartlari(), noindex=True)
     if TASLAK:
         (KOK / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
@@ -428,7 +540,7 @@ def main():
                                          + "".join(f"<url><loc>{ALAN}{u}</loc></url>" for u in SAYFA) + "</urlset>", encoding="utf-8")
     (KOK / ".nojekyll").write_text("", encoding="utf-8")
     (KOK / "CNAME").write_text(ALAN.split("//", 1)[1] + "\n", encoding="utf-8")
-    print(len(SAYFA), "sayfa", "(TASLAK/noindex)" if TASLAK else "")
+    print(len(SAYFA), "sayfa", "(TASLAK/noindex)" if TASLAK else "", "| ilçe kelime min/maks:", min(ILCE_KELIME), max(ILCE_KELIME))
 
 
 def llms():
@@ -439,6 +551,7 @@ def llms():
         t += [f"Adres: {FIRMA['adres']}"]
     t += ["", "## Modeller"] + [f"- [{a} Servisi]({ALAN}/{s}/): {a} tamir, bakım ve yol yardım" for s, a, *_ in MODELLER]
     t += ["", "## Hizmetler"] + [f"- [{a}]({ALAN}/{s}/): {k}" for s, a, i, k in HIZMETLER]
+    t += ["", "## Ankara ilçeleri"] + [f"- [{d[1]} Ducato, Boxer ve Jumper Servisi]({ALAN}{ilce_url(d[0])})" for d in IL.ILCELER]
     t += ["", "## Kurumsal", f"- [Hakkımızda]({ALAN}/hakkimizda/)", f"- [İletişim]({ALAN}/iletisim/)", ""]
     return "\n".join(t)
 
