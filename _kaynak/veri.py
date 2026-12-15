@@ -11,7 +11,8 @@ FIRMA = {
     "tel": "+905324295646",          # kullanıcı 2026-12-15
     "tel_goster": "0532 429 56 46",
     "wa": "905324295646",            # WhatsApp aynı numara varsayıldı — teyit edilecek
-    "adres": "",          # bekleniyor (atölye)
+    "adres": "İvedik OSB 1402. Sokak No:36, Yenimahalle/Ankara",  # kullanıcı 2026-12-15
+    "sokak": "İvedik OSB 1402. Sokak No:36", "ilce": "Yenimahalle",
     "gtag_ids": [], "aw": "", "aw_tel": "", "aw_wa": "",
 }
 

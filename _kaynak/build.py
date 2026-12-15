@@ -153,7 +153,8 @@ ISL = f"{ALAN}/#isletme"
 
 def isletme():
     d = {"@type": "AutoRepair", "@id": ISL, "name": FIRMA["ad"], "url": ALAN + "/",
-         "address": {"@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR"},
+         "address": {"@type": "PostalAddress", **({"streetAddress": FIRMA["sokak"]} if FIRMA.get("sokak") else {}),
+                     "addressLocality": FIRMA.get("ilce") or "Ankara", "addressRegion": "Ankara", "addressCountry": "TR"},
          "areaServed": {"@type": "City", "name": "Ankara"},
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": a, "url": f"{ALAN}/{s}/"}} for s, a, *_ in HIZMETLER]}
     if TEL:
@@ -392,7 +393,8 @@ def iletisim():
         kutular += f'<a class="ot-il-wa" href="{WA}" target="_blank" rel="noopener">{I_WA}<span><small>WhatsApp</small><b>Mesaj gönder</b></span></a>'
     if not kutular:
         kutular = '<p class="ot-not">Telefon ve WhatsApp bilgileri yakında eklenecek.</p>'
-    adr = f"<h2>Adres</h2><p>{E(FIRMA['adres'])}</p>" if FIRMA["adres"] else ""
+    adr = (f"<h2>Adres</h2><p>{E(FIRMA['adres'])}</p>"
+           f'<p><a href="https://www.google.com/maps/search/?api=1&amp;query={quote(FIRMA["adres"])}" target="_blank" rel="noopener">Haritada aç →</a></p>') if FIRMA["adres"] else ""
     m = f'''<div class="ot-il">{kutular}</div>{adr}
 <h2>Ararken hazır tutun</h2><ul class="ot-liste"><li>Aracın modeli (Ducato, Boxer, Jumper) ve yaklaşık model yılı</li><li>Kilometre</li><li>Şikâyetiniz ve ne zaman başladığı</li><li>Gösterge panelindeki uyarıların fotoğrafı</li></ul>'''
     g = yol_html(yol) + hero("İletişim", "Ducato, Boxer ve Jumper'ınız için arayın ya da yazın.", "", "jumper") + f'<section class="ot-bolum"><div class="ot-k ot-metin ot-metin--orta">{m}</div></section>'
@@ -433,6 +435,8 @@ def llms():
     t = [f"# {FIRMA['ad']}", "", f"> {FIRMA['ad']}, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamiri, bakımı ve yol yardımı yapan bağımsız bir oto tamir atölyesidir. Yetkili servis değildir."]
     if TEL:
         t += ["", f"Telefon: {TELG}"]
+    if FIRMA["adres"]:
+        t += [f"Adres: {FIRMA['adres']}"]
     t += ["", "## Modeller"] + [f"- [{a} Servisi]({ALAN}/{s}/): {a} tamir, bakım ve yol yardım" for s, a, *_ in MODELLER]
     t += ["", "## Hizmetler"] + [f"- [{a}]({ALAN}/{s}/): {k}" for s, a, i, k in HIZMETLER]
     t += ["", "## Kurumsal", f"- [Hakkımızda]({ALAN}/hakkimizda/)", f"- [İletişim]({ALAN}/iletisim/)", ""]
