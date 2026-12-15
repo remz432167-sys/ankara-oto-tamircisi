@@ -137,7 +137,7 @@ def alt():
 
 def gtm_bas():
     g = FIRMA.get("gtm", "")
-    return (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{g}');</script>") if g else ""
+    return (f"<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='/q9t2/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{g}');</script>") if g else ""
 
 
 def gtm_govde():
@@ -155,7 +155,7 @@ def gtag():
     if aw and (lt or lw):
         d = (f"document.addEventListener('click',function(e){{var a=e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';"
              f"var l=h.indexOf('tel:')===0?'{lt}':(h.indexOf('wa.me/')>-1?'{lw}':'');if(l)gtag('event','conversion',{{send_to:'{aw}/'+l,value:1,currency:'TRY'}});}});")
-    return (gtm_bas() + f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>'
+    return (gtm_bas() + f'<script async src="/q9t2/gtag/js?id={ids[0]}"></script>'
             f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());{conf}{d}</script>")
 
 
