@@ -1,0 +1,23 @@
+# Ankara Oto Tamircisi
+
+> Ankara Oto Tamircisi, Ankara'da Fiat Ducato, Peugeot Boxer ve Citroën Jumper tamiri, bakımı ve yol yardımı yapan bağımsız bir oto tamir atölyesidir. Yetkili servis değildir.
+
+Telefon: 0532 429 56 46
+
+## Modeller
+- [Fiat Ducato Servisi](https://ankaraototamircisi.com.tr/fiat-ducato-servisi/): Fiat Ducato tamir, bakım ve yol yardım
+- [Peugeot Boxer Servisi](https://ankaraototamircisi.com.tr/peugeot-boxer-servisi/): Peugeot Boxer tamir, bakım ve yol yardım
+- [Citroën Jumper Servisi](https://ankaraototamircisi.com.tr/citroen-jumper-servisi/): Citroën Jumper tamir, bakım ve yol yardım
+
+## Hizmetler
+- [Periyodik Bakım](https://ankaraototamircisi.com.tr/periyodik-bakim/): Yağ, filtre, triger/zincir kontrolü ve kilometreye göre bakım kalemleri; aracınızın yüküne ve kullanımına uygun bakım planı.
+- [Motor Tamiri ve Arıza Tespiti](https://ankaraototamircisi.com.tr/motor-tamiri/): Çekiş kaybı, duman, ses, yağ eksiltme ve uyarı lambalarında arıza tespiti ve motor onarımı.
+- [Debriyaj, Volan ve Şanzıman](https://ankaraototamircisi.com.tr/debriyaj-sanziman/): Kaçıran debriyaj, titreşim, vites geçiş sorunları; debriyaj seti, volan ve şanzıman onarımı.
+- [DPF, EGR ve AdBlue Sistemleri](https://ankaraototamircisi.com.tr/dpf-egr-adblue/): Partikül filtresi, EGR ve AdBlue arızaları, emisyon uyarıları ve performans düşüşü.
+- [Fren ve Yürüyen Aksam](https://ankaraototamircisi.com.tr/fren-yuruyen-aksam/): Balata, disk, amortisör, rotil, salıncak ve ön takım; yük taşıyan araçlarda güvenli sürüş.
+- [Elektrik ve Elektronik Arızalar](https://ankaraototamircisi.com.tr/elektrik-ariza/): Marş, şarj, akü, sensör ve arıza lambaları; cihazla hata kodu okuma ve elektrik onarımı.
+- [Yol Yardım](https://ankaraototamircisi.com.tr/yol-yardim/): Ducato, Boxer ya da Jumper'ınız yolda kaldıysa arayın; durumu değerlendirip yerinde ya da atölyede çözüm üretelim.
+
+## Kurumsal
+- [Hakkımızda](https://ankaraototamircisi.com.tr/hakkimizda/)
+- [İletişim](https://ankaraototamircisi.com.tr/iletisim/)

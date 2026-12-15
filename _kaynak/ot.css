@@ -120,3 +120,6 @@ svg{width:1.2em;height:1.2em;fill:currentColor;flex:none}
  .ot-modeller,.ot-adim{grid-template-columns:1fr}.ot-alt-grid{grid-template-columns:1fr 1fr}.ot-hero-foto:before{display:none}
 }
 @media (max-width:600px){body{font-size:16px}.ot-hero{padding:34px 0 44px}.ot-bolum{padding:44px 0}.ot-hzler,.ot-il,.ot-alt-grid{grid-template-columns:1fr}.ot-b{width:100%}.ot-serit-ust{font-size:.75rem}}
+
+.ot-tablo{overflow-x:auto;margin:1em 0 1.4em}.ot-tablo table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:560px}.ot-tablo th,.ot-tablo td{text-align:left;padding:.6em .75em;border-bottom:1px solid #dde3ec;vertical-align:top}.ot-tablo thead th{background:#0b1b33;color:#fff;font-weight:600}.ot-tablo tbody th a{color:var(--l)}
+.ot-alt-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}@media(max-width:900px){.ot-alt-grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ot-alt-grid{grid-template-columns:1fr}}
